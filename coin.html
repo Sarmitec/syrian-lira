@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+
+
+
+
+
+
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>حاسبة العملة السورية - التحويل بين القديمة والجديدة</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="coin.css">
+</head>
+<body>
+    <!-- الشريط العلوي الرئيسي -->
+    <header class="main-header">
+        <div class="container">
+            <div class="main-header-content">
+                <div class="logo-area">
+                    <div class="logo">
+                        <i class="fas fa-coins"></i>
+                        <div>
+                            <h1 class="site-title" id="site-title">حاسبة العملة السورية</h1>
+                            <p class="site-subtitle" id="site-subtitle">التحويل بين الليرة القديمة والجديدة</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="designer-info">
+                    <span id="designer-name-header">Abdullah Al Sarmini</span> :مصمم الموقع
+                </div>
+            </div>
+        </div>
+    </header>
+    
+    <!-- الشريط الثانوي -->
+    <div class="secondary-bar">
+        <div class="container">
+            <div class="secondary-bar-content">
+                <div class="info-item">
+                    <i class="fas fa-exchange-alt"></i>
+                    <span id="conversion-rate-label">معدل التحويل:</span>
+                    <span class="info-value" id="conversion-rate-value">1:100</span>
+                </div>
+                <div class="info-item">
+                    <i class="fas fa-users"></i>
+                    <span id="visitor-label">عدد الزوار:</span>
+                    <span class="info-value" id="visitor-count">0</span>
+                </div>
+                <div class="info-item language-switcher" id="language-switcher">
+                    <i class="fas fa-globe"></i>
+                    <span id="language-text">English</span>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <div class="container">
+        <div class="main-content">
+            <!-- حاسبة التحويل الأساسية -->
+            <div class="card">
+                <div class="card-title">
+                    <i class="fas fa-calculator"></i>
+                    <h2 id="quick-converter-title">حاسبة التحويل السريع</h2>
+                </div>
+                
+                <div class="input-group">
+                    <label id="amount-label">المبلغ المدخل:</label>
+                    <div class="currency-input">
+                        <input type="number" id="amount-input" placeholder="أدخل المبلغ" min="0" step="any">
+                        <span class="currency-symbol" id="input-symbol">ل.س</span>
+                    </div>
+                </div>
+                
+                <div class="button-group">
+                    <button class="convert-btn" id="convert-btn">
+                        <i class="fas fa-exchange-alt"></i> <span id="convert-btn-text">تحويل</span>
+                    </button>
+                    <button class="clear-btn" id="clear-btn">
+                        <i class="fas fa-broom"></i> <span id="clear-btn-text">مسح</span>
+                    </button>
+                </div>
+                
+                <button class="swap-btn" id="swap-btn">
+                    <i class="fas fa-sync-alt"></i> <span id="swap-btn-text">تبديل اتجاه التحويل</span>
+                </button>
+                
+                <div class="result" id="result">
+                    <div id="result-text">نتيجة التحويل:</div>
+                    <div class="result-value" id="result-value">0</div>
+                    <div class="conversion-direction" id="conversion-direction"></div>
+                </div>
+            </div>
+            
+            <!-- حاسبة أسعار المنتجات -->
+            <div class="card price-converter">
+                <div class="card-title">
+                    <i class="fas fa-shopping-cart"></i>
+                    <h2 id="price-converter-title">حاسبة أسعار المنتجات</h2>
+                </div>
+                
+                <p style="margin-bottom: 15px;" id="price-converter-desc">أدخل أسعار المنتجات بالعملة القديمة أو الجديدة وسيتم التحويل تلقائياً:</p>
+                
+                <table id="price-table">
+                    <thead>
+                        <tr>
+                            <th id="product-name-header">اسم المنتج</th>
+                            <th id="old-price-header">السعر بالقديمة (ل.س)</th>
+                            <th id="new-price-header">السعر بالجديدة (ل.س)</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><input type="text" class="product-name" placeholder="اسم المنتج"></td>
+                            <td><input type="number" class="old-price" placeholder="0" min="0"></td>
+                            <td><input type="number" class="new-price" placeholder="0" min="0"></td>
+                        </tr>
+                        <tr>
+                            <td><input type="text" class="product-name" placeholder="اسم المنتج"></td>
+                            <td><input type="number" class="old-price" placeholder="0" min="0"></td>
+                            <td><input type="number" class="new-price" placeholder="0" min="0"></td>
+                        </tr>
+                        <tr>
+                            <td><input type="text" class="product-name" placeholder="اسم المنتج"></td>
+                            <td><input type="number" class="old-price" placeholder="0" min="0"></td>
+                            <td><input type="number" class="new-price" placeholder="0" min="0"></td>
+                        </tr>
+                    </tbody>
+                    <tfoot>
+                        <tr class="total-row">
+                            <td id="total-label">المجموع</td>
+                            <td id="total-old">0</td>
+                            <td id="total-new">0</td>
+                        </tr>
+                    </tfoot>
+                </table>
+                
+                <div class="button-group" style="margin-top: 20px;">
+                    <button id="add-row-btn">
+                        <i class="fas fa-plus"></i> <span id="add-product-btn-text">إضافة منتج</span>
+                    </button>
+                    <button id="calculate-totals-btn">
+                        <i class="fas fa-calculator"></i> <span id="calculate-total-btn-text">حساب المجموع</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+        
+        <!-- حاسبة المتجر للعملاء -->
+        <div class="card customer-calculator">
+            <div class="card-title">
+                <i class="fas fa-store"></i>
+                <h2 id="store-calculator-title">حاسبة المتجر للعملاء</h2>
+            </div>
+            
+            <p style="margin-bottom: 15px;" id="store-calculator-desc">أدخل منتجات العميل واختر العملة للحساب:</p>
+            
+            <!-- إدخال اسم الزبون -->
+            <div class="customer-name-input">
+                <label for="customer-name-input" id="customer-name-label">اسم الزبون:</label>
+                <input type="text" id="customer-name-input" placeholder="أدخل اسم الزبون">
+            </div>
+            
+            <div class="button-group" style="margin-bottom: 15px;">
+                <button id="add-customer-item-btn">
+                    <i class="fas fa-plus-circle"></i> <span id="add-customer-item-btn-text">إضافة منتج للعميل</span>
+                </button>
+                <button id="clear-customer-cart-btn">
+                    <i class="fas fa-trash"></i> <span id="clear-cart-btn-text">مسح السلة</span>
+                </button>
+            </div>
+            
+            <table id="customer-cart-table">
+                <thead>
+                    <tr>
+                        <th id="customer-product-name-header">اسم المنتج</th>
+                        <th id="quantity-header">الكمية</th>
+                        <th id="unit-price-header">السعر للوحدة</th>
+                        <th id="currency-header">العملة</th>
+                        <th id="total-header">المجموع</th>
+                        <th id="delete-header">حذف</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <!-- سيتم إضافة الصفوف ديناميكياً -->
+                </tbody>
+                <tfoot>
+                    <tr class="total-row">
+                        <td colspan="4" id="total-amount-label">المجموع الكلي</td>
+                        <td id="customer-total-new">0</td>
+                        <td></td>
+                    </tr>
+                    <tr class="total-row">
+                        <td colspan="4" id="total-old-currency-label">المجموع بالعملة القديمة</td>
+                        <td id="customer-total-old">0</td>
+                        <td></td>
+                    </tr>
+                </tfoot>
+            </table>
+            
+            <div class="button-group" style="margin-top: 20px;">
+                <button id="calculate-customer-total-btn" class="convert-btn">
+                    <i class="fas fa-calculator"></i> <span id="calculate-invoice-btn-text">حساب الفاتورة</span>
+                </button>
+                <button id="print-invoice-btn">
+                    <i class="fas fa-print"></i> <span id="print-invoice-btn-text">طباعة الفاتورة</span>
+                </button>
+            </div>
+            
+            <div class="invoice-preview" id="invoice-preview">
+                <div class="invoice-header">
+                    <h3 id="invoice-title">فاتورة شراء</h3>
+                    <p id="invoice-date-label">تاريخ: <span id="invoice-date"></span></p>
+                </div>
+                
+                <div class="invoice-details">
+                    <div>
+                        <strong id="invoice-number-label">رقم الفاتورة:</strong> <span id="invoice-number">0001</span>
+                    </div>
+                    <div>
+                        <strong id="invoice-time-label">وقت الشراء:</strong> <span id="invoice-time"></span>
+                    </div>
+                    <div>
+                        <strong id="invoice-customer-label">اسم الزبون:</strong> <span id="invoice-customer-name">غير محدد</span>
+                    </div>
+                </div>
+                
+                <div class="invoice-items" id="invoice-items">
+                    <!-- سيتم ملء العناصر هنا ديناميكيًا -->
+                </div>
+                
+                <div class="invoice-totals">
+                    <div style="display: flex; justify-content: space-between; margin-bottom: 10px;">
+                        <span id="invoice-total-new-label">المجموع بالعملة الجديدة:</span>
+                        <span id="invoice-total-new">0 ل.س جديدة</span>
+                    </div>
+                    <div style="display: flex; justify-content: space-between; margin-bottom: 10px;">
+                        <span id="invoice-total-old-label">المجموع بالعملة القديمة:</span>
+                        <span id="invoice-total-old">0 ل.س قديمة</span>
+                    </div>
+                    <div style="display: flex; justify-content: space-between; font-size: 1.2rem; font-weight: bold; padding-top: 10px; border-top: 2px solid var(--primary-color);">
+                        <span id="invoice-final-total-label">المجموع النهائي:</span>
+                        <span id="invoice-final-total">0 ل.س</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- سجل التحويلات -->
+        <div class="card">
+            <div class="card-title">
+                <i class="fas fa-history"></i>
+                <h2 id="history-title">سجل التحويلات</h2>
+            </div>
+            <div class="history" id="history-list">
+                <!-- سيتم إضافة عناصر السجل هنا ديناميكيًا -->
+            </div>
+            <button id="clear-history" style="margin-top: 15px; width: 100%;">
+                <i class="fas fa-trash-alt"></i> <span id="clear-history-btn-text">مسح سجل التحويلات</span>
+            </button>
+        </div>
+        
+        <!-- إشارة إلى المصمم -->
+        <div class="designer-credit">
+            <i class="fas fa-code"></i>
+            <p id="designer-credit-text">صمم الموقع بواسطة<br><span>Abdullah Al Sarmini</span><br>جميع الحقوق محفوظة © 2026</p>
+        </div>
+        
+        <footer>
+            <p id="footer-description">تم تصميم هذا الموقع للمساعدة في التحويل بين العملة السورية القديمة والجديدة</p>
+            <p id="footer-copyright">© 2026 حاسبة العملة السورية - جميع الحقوق محفوظة</p>
+        </footer>
+    </div>
+
+    <script src="coin.js"></script>
+</body>
+</html>
