@@ -10,10 +10,10 @@ let currentLanguage = 'ar'; // 'ar' أو 'en'
 const arabicTexts = {
     siteTitle: "حاسبة العملة السورية",
     siteSubtitle: "التحويل بين الليرة القديمة والجديدة",
-    designerNameHeader: "Abdullah Al Sarmini",
+    designerNameHeader: "مصمم الموقع : Abdullah Al Sarmini",
     conversionRateLabel: "معدل التحويل:",
     conversionRateValue: "1:100",
-    visitorLabel: "عدد الزوار:",
+    visitorLabel: "عدد مرات زيارتك للموقع :",
     languageText: "English",
     quickConverterTitle: "حاسبة التحويل السريع",
     amountLabel: "المبلغ المدخل:",
@@ -55,8 +55,8 @@ const arabicTexts = {
     historyTitle: "سجل التحويلات",
     clearHistoryBtnText: "مسح سجل التحويلات",
     designerCreditText: "صمم الموقع بواسطة<br><span>Abdullah Al Sarmini</span><br>جميع الحقوق محفوظة © 2026",
-    footerDescription: "تم تصميم هذا الموقع للمساعدة في التحويل بين العملة السورية القديمة والجديدة",
-    footerCopyright: "© 2026 حاسبة العملة السورية - جميع الحقوق محفوظة",
+    footerDescription: "تم تصميم هذا الموقع للمساعدة في التحويل بين العملة السورية القديمة والجديدة - الموقع مجاني 100% -هذه احدث نسخة للموقع",
+    footerCopyright:" للتواصل زوروا صفحة المصمم على الفيسبوك",
     oldCurrencyOption: "قديمة",
     newCurrencyOption: "جديدة",
     oldPlaceholder: "أدخل المبلغ بالليرة القديمة",
@@ -65,16 +65,17 @@ const arabicTexts = {
     newSymbol: "ل.س جديدة",
     addProductPlaceholder: "اسم المنتج",
     customerNamePlaceholder: "أدخل اسم الزبون"
+    
 };
 
 // نصوص اللغة الإنجليزية
 const englishTexts = {
     siteTitle: "Syrian Currency Calculator",
     siteSubtitle: "Conversion between Old and New Lira",
-    designerNameHeader: "Abdullah Al Sarmini",
+    designerNameHeader: " Website designer : Abdullah Al Sarmini",
     conversionRateLabel: "Conversion Rate:",
     conversionRateValue: "1:100",
-    visitorLabel: "Visitors:",
+    visitorLabel: "Your visit to the site",
     languageText: "العربية",
     quickConverterTitle: "Quick Converter",
     amountLabel: "Enter Amount:",
@@ -116,8 +117,8 @@ const englishTexts = {
     historyTitle: "Conversion History",
     clearHistoryBtnText: "Clear History",
     designerCreditText: "Website designed by<br><span>Abdullah Al Sarmini</span><br>All rights reserved © 2026",
-    footerDescription: "This website is designed to help convert between old and new Syrian currency",
-    footerCopyright: "© 2026 Syrian Currency Calculator - All rights reserved",
+    footerDescription: "This website is designed to help convert between old and new Syrian currency - The site is 100% free - This is the latest version of the website",
+    footerCopyright: " To get in touch, visit the designer's Facebook page :",
     oldCurrencyOption: "Old",
     newCurrencyOption: "New",
     oldPlaceholder: "Enter amount in old pounds",
